@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<title>NBA Predictor V1</title>
+<style>
+:root{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:#172033;background:#f3f5f8}
+*{box-sizing:border-box}body{margin:0;padding:18px 14px 40px;max-width:760px;margin:auto}
+header{background:#111827;color:white;padding:20px;border-radius:18px;margin-bottom:14px}
+h1{font-size:23px;margin:0 0 6px}header p{margin:0;color:#cbd5e1;font-size:13px;line-height:1.45}
+.card{background:white;border:1px solid #e2e8f0;border-radius:16px;padding:16px;margin:12px 0;box-shadow:0 2px 8px #0f172a08}
+h2{font-size:16px;margin:0 0 12px}.muted{color:#64748b;font-size:12px;line-height:1.5}
+label{display:block;font-size:12px;font-weight:650;color:#475569;margin:10px 0 5px}
+select,input,button{font:inherit;width:100%;border-radius:10px;padding:12px;border:1px solid #cbd5e1;background:white;color:#172033}
+button{background:#111827;color:white;border:0;font-weight:650;margin-top:12px;cursor:pointer}
+button.secondary{background:#e9eef5;color:#172033}button.danger{background:#fff1f2;color:#9f1239}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.result{background:#f8fafc;border-radius:12px;padding:13px;margin-top:12px}
+.big{font-size:28px;font-weight:800;letter-spacing:-1px}.teamline{display:flex;justify-content:space-between;gap:8px;font-size:13px;margin:8px 0}
+.bar{height:10px;border-radius:20px;background:#e2e8f0;overflow:hidden;display:flex}.bar span:first-child{background:#111827}
+.pill{display:inline-block;padding:4px 8px;border-radius:30px;background:#eef2ff;color:#3730a3;font-size:11px;font-weight:700}
+.ratingrow{display:grid;grid-template-columns:1fr 95px;gap:8px;align-items:center;margin:7px 0}
+.ratingrow input{padding:8px}
+.smallbtn{padding:9px;font-size:12px;margin-top:8px}
+li{font-size:13px;margin:8px 0;line-height:1.4}.empty{font-size:13px;color:#64748b}
+footer{font-size:11px;color:#64748b;line-height:1.5;padding:8px 2px}
+@media(min-width:600px){body{padding-top:28px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}}
+</style>
+</head>
+<body>
+<header>
+<h1>NBA Predictor <span style="font-size:12px;color:#93c5fd">VERSION 1.0</span></h1>
+<p>Manual game selection · Elo ratings · Match-winner probabilities · Saved locally on this device</p>
+</header>
+
+<div class="card">
+<h2>1. Select a matchup</h2>
+<div class="grid">
+<div><label for="away">Away team</label><select id="away"></select></div>
+<div><label for="home">Home team</label><select id="home"></select></div>
+</div>
+<button id="predict">Calculate prediction</button>
+<div id="prediction" class="result" aria-live="polite"><div class="empty">Choose two different teams, then calculate.</div></div>
+</div>
+
+<div class="two">
+<div class="card">
+<h2>2. Record the final result</h2>
+<p class="muted">After a game finishes, select the winner of the matchup you just predicted. The model will update both teams' Elo ratings.</p>
+<label for="winner">Actual winner</label><select id="winner"><option value="">Select winner</option></select>
+<button id="update">Save result & update ratings</button>
+<p id="updateMsg" class="muted"></p>
+</div>
+<div class="card">
+<h2>Model settings</h2>
+<label for="homeAdv">Home-court advantage (Elo points)</label><input id="homeAdv" type="number" value="65" min="0" max="200">
+<label for="kfactor">Elo update factor (K)</label><input id="kfactor" type="number" value="20" min="5" max="60">
+<p class="muted">Defaults are starting assumptions, not values optimised on a validated NBA dataset.</p>
+</div>
+</div>
+
+<div class="card">
+<h2>3. Team ratings</h2>
+<p class="muted">All teams start at 1500 because no historical results have been loaded. You can manually edit ratings if you have a defensible, up-to-date rating source.</p>
+<div id="ratings"></div>
+<button class="secondary" id="saveRatings">Save edited ratings</button>
+<button class="danger" id="reset">Reset all ratings and history</button>
+</div>
+
+<div class="card">
+<h2>4. Prediction record</h2>
+<div id="stats" class="muted">No predictions recorded yet.</div>
+<ol id="history"></ol>
+</div>
+
+<footer>
+<strong>How to interpret this:</strong> A 60% estimate means the model assigns that team a 60% chance under its current ratings and assumptions; it does not mean the pick is safe. The initial neutral ratings contain almost no team-specific information. Results update Elo ratings, but this app does not yet ingest injuries, lineups, rest, schedule strength or live statistics. Track a substantial sample before judging accuracy. Never treat a probability as a guarantee or stake money you cannot afford to lose.
+</footer>
+
+<script>
+const teams = [
+["ATL","Atlanta Hawks"],["BOS","Boston Celtics"],["BKN","Brooklyn Nets"],["CHA","Charlotte Hornets"],["CHI","Chicago Bulls"],
+["CLE","Cleveland Cavaliers"],["DAL","Dallas Mavericks"],["DEN","Denver Nuggets"],["DET","Detroit Pistons"],["GSW","Golden State Warriors"],
+["HOU","Houston Rockets"],["IND","Indiana Pacers"],["LAC","LA Clippers"],["LAL","Los Angeles Lakers"],["MEM","Memphis Grizzlies"],
+["MIA","Miami Heat"],["MIL","Milwaukee Bucks"],["MIN","Minnesota Timberwolves"],["NOP","New Orleans Pelicans"],["NYK","New York Knicks"],
+["OKC","Oklahoma City Thunder"],["ORL","Orlando Magic"],["PHI","Philadelphia 76ers"],["PHX","Phoenix Suns"],["POR","Portland Trail Blazers"],
+["SAC","Sacramento Kings"],["SAS","San Antonio Spurs"],["TOR","Toronto Raptors"],["UTA","Utah Jazz"],["WAS","Washington Wizards"]
+];
+const key="nba_predictor_v1_data";
+let data=load();
+let currentPrediction=null;
+function fresh(){return {ratings:Object.fromEntries(teams.map(t=>[t[0],1500])),history:[]};}
+function load(){try{const d=JSON.parse(localStorage.getItem(key));if(d&&d.ratings&&d.history)return d;}catch(e){}return fresh();}
+function save(){localStorage.setItem(key,JSON.stringify(data));renderRatings();renderHistory();}
+function name(code){const t=teams.find(x=>x[0]===code);return t?t[1]:code;}
+function populate(){
+ const a=document.getElementById("away"),h=document.getElementById("home");
+ teams.forEach(([c,n])=>{a.add(new Option(n,c));h.add(new Option(n,c));});
+ a.value="BOS";h.value="NYK";
+}
+function expected(r1,r2){return 1/(1+Math.pow(10,(r2-r1)/400));}
+function calculate(){
+ const away=awayEl.value,home=homeEl.value;
+ if(away===home){predictionEl.innerHTML='<div class="empty">Select two different teams.</div>';return;}
+ const adv=Number(homeAdvEl.value)||0;
+ const ra=data.ratings[away],rh=data.ratings[home]+adv;
+ const pHome=expected(rh,ra),pAway=1-pHome;
+ currentPrediction={away,home,pAway,pHome,awayRating:ra,homeRating:data.ratings[home],adv,date:new Date().toISOString()};
+ winnerEl.innerHTML='<option value="">Select winner</option>'+`<option value="${away}">${name(away)}</option><option value="${home}">${name(home)}</option>`;
+ predictionEl.innerHTML=`
+ <div class="teamline"><strong>${name(home)} (HOME)</strong><span>${Math.round(pHome*1000)/10}%</span></div>
+ <div class="teamline"><strong>${name(away)} (AWAY)</strong><span>${Math.round(pAway*1000)/10}%</span></div>
+ <div class="bar"><span style="width:${pHome*100}%"></span><span style="width:${pAway*100}%"></span></div>
+ <div style="margin-top:12px"><span class="pill">${pHome>=pAway?name(home):name(away)} favoured by this model</span></div>
+ <p class="muted">Ratings: ${name(home)} ${data.ratings[home].toFixed(0)} · ${name(away)} ${data.ratings[away].toFixed(0)}. Home advantage applied: ${adv} Elo.</p>
+ <p class="muted">This is a model estimate, not a betting recommendation. Current ratings may be untrained or manually entered.</p>`;
+ data.history.unshift({type:"prediction",away,home,pAway,pHome,date:currentPrediction.date,result:null});
+ save();
+}
+function updateResult(){
+ if(!currentPrediction){updateMsgEl.textContent="Calculate a matchup first.";return;}
+ const winner=winnerEl.value;if(!winner){updateMsgEl.textContent="Select the actual winner.";return;}
+ const {away,home}=currentPrediction;
+ if(winner!==away&&winner!==home){updateMsgEl.textContent="Winner must be one of the selected teams.";return;}
+ const k=Math.max(5,Math.min(60,Number(kfactorEl.value)||20));
+ const adv=Math.max(0,Number(homeAdvEl.value)||0);
+ const oldAway=data.ratings[away],oldHome=data.ratings[home];
+ const expHome=expected(oldHome+adv,oldAway);
+ const actualHome=winner===home?1:0;
+ const change=k*(actualHome-expHome);
+ data.ratings[home]=oldHome+change;
+ data.ratings[away]=oldAway-change;
+ const rec=data.history.find(x=>x.type==="prediction"&&x.date===currentPrediction.date);
+ if(rec)rec.result=winner;
+ data.history.unshift({type:"result",away,home,winner,change:Math.round(change*10)/10,date:new Date().toISOString()});
+ save();
+ updateMsgEl.textContent=`Saved. ${name(home)} ${oldHome.toFixed(1)} → ${data.ratings[home].toFixed(1)}; ${name(away)} ${oldAway.toFixed(1)} → ${data.ratings[away].toFixed(1)}.`;
+ currentPrediction=null;
+}
+function renderRatings(){
+ ratingsEl.innerHTML=teams.map(([c,n])=>`<div class="ratingrow"><span style="font-size:13px">${n}</span><input aria-label="${n} Elo rating" type="number" step="1" data-team="${c}" value="${Number(data.ratings[c]??1500).toFixed(0)}"></div>`).join("");
+}
+function renderHistory(){
+ const predictions=data.history.filter(x=>x.type==="prediction");
+ const settled=predictions.filter(x=>x.result);
+ const correct=settled.filter(x=>(x.pHome>=x.pAway?x.home:x.away)===x.result).length;
+ statsEl.textContent=predictions.length?`Predictions logged: ${predictions.length} · Settled: ${settled.length} · Correct favourite picks: ${settled.length?correct+" / "+settled.length+" ("+(100*correct/settled.length).toFixed(1)+"%)":"not available yet"}`:"No predictions recorded yet.";
+ historyEl.innerHTML=data.history.slice(0,15).map(x=>x.type==="prediction"?`<li>Prediction: ${name(x.home)} vs ${name(x.away)} — home ${(x.pHome*100).toFixed(1)}%, away ${(x.pAway*100).toFixed(1)}% ${x.result?"· Winner: "+name(x.result):"· Pending result"}</li>`:`<li>Result saved: ${name(x.winner)} beat ${name(x.winner===x.home?x.away:x.home)} · Elo change ${x.change>0?"+":""}${x.change}</li>`).join("");
+}
+const awayEl=document.getElementById("away"),homeEl=document.getElementById("home"),predictionEl=document.getElementById("prediction"),winnerEl=document.getElementById("winner"),updateMsgEl=document.getElementById("updateMsg"),homeAdvEl=document.getElementById("homeAdv"),kfactorEl=document.getElementById("kfactor"),ratingsEl=document.getElementById("ratings"),statsEl=document.getElementById("stats"),historyEl=document.getElementById("history");
+document.getElementById("predict").addEventListener("click",calculate);
+document.getElementById("update").addEventListener("click",updateResult);
+document.getElementById("saveRatings").addEventListener("click",()=>{ratingsEl.querySelectorAll("input[data-team]").forEach(i=>{const v=Number(i.value);if(Number.isFinite(v)&&v>=500&&v<=2500)data.ratings[i.dataset.team]=v;});save();updateMsgEl.textContent="Team ratings saved.";});
+document.getElementById("reset").addEventListener("click",()=>{if(confirm("Reset every team to 1500 and erase prediction history?")){data=fresh();currentPrediction=null;save();predictionEl.innerHTML='<div class="empty">Choose two different teams, then calculate.</div>';updateMsgEl.textContent="All ratings and history reset."; }});
+populate();renderRatings();renderHistory();
+</script>
+</body>
+</html>
