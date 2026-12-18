@@ -1,23 +1,17 @@
 {
-  "as_of": "2026-12-16",
+  "as_of": "2026-12-17",
   "teams": {
     "ATL": {
-      "elo": 1564.7380930510806,
+      "elo": 1577.059284947652,
       "last10_win_pct": 0.6,
-      "last10_point_diff": 2.0,
-      "last10_points_scored": 108.7,
-      "last10_points_allowed": 106.7,
-      "season_win_pct": 0.6,
-      "games_played": 25,
-      "wins": 15,
+      "last10_point_diff": 1.3,
+      "last10_points_scored": 109.8,
+      "last10_points_allowed": 108.5,
+      "season_win_pct": 0.6153846153846154,
+      "games_played": 26,
+      "wins": 16,
       "losses": 10,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 14,
-          "pf": 111,
-          "pa": 97
-        },
         {
           "win": 1,
           "diff": 10,
@@ -71,6 +65,12 @@
           "diff": -18,
           "pf": 106,
           "pa": 124
+        },
+        {
+          "win": 1,
+          "diff": 7,
+          "pf": 122,
+          "pa": 115
         }
       ]
     },
@@ -440,22 +440,16 @@
       ]
     },
     "DAL": {
-      "elo": 1487.6588243021993,
-      "last10_win_pct": 0.7,
-      "last10_point_diff": 5.1,
-      "last10_points_scored": 115.0,
-      "last10_points_allowed": 109.9,
-      "season_win_pct": 0.6,
-      "games_played": 25,
+      "elo": 1481.4362276849183,
+      "last10_win_pct": 0.6,
+      "last10_point_diff": 3.8,
+      "last10_points_scored": 114.8,
+      "last10_points_allowed": 111.0,
+      "season_win_pct": 0.5769230769230769,
+      "games_played": 26,
       "wins": 15,
-      "losses": 10,
+      "losses": 11,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 10,
-          "pf": 110,
-          "pa": 100
-        },
         {
           "win": 1,
           "diff": 2,
@@ -509,26 +503,26 @@
           "diff": 6,
           "pf": 124,
           "pa": 118
+        },
+        {
+          "win": 0,
+          "diff": -3,
+          "pf": 108,
+          "pa": 111
         }
       ]
     },
     "DEN": {
-      "elo": 1581.8816558608444,
-      "last10_win_pct": 0.5,
-      "last10_point_diff": -3.1,
-      "last10_points_scored": 116.8,
-      "last10_points_allowed": 119.9,
-      "season_win_pct": 0.5833333333333334,
-      "games_played": 24,
+      "elo": 1569.560463964273,
+      "last10_win_pct": 0.4,
+      "last10_point_diff": -4.4,
+      "last10_points_scored": 113.2,
+      "last10_points_allowed": 117.6,
+      "season_win_pct": 0.56,
+      "games_played": 25,
       "wins": 14,
-      "losses": 10,
+      "losses": 11,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 6,
-          "pf": 151,
-          "pa": 145
-        },
         {
           "win": 0,
           "diff": -19,
@@ -582,6 +576,12 @@
           "diff": 9,
           "pf": 120,
           "pa": 111
+        },
+        {
+          "win": 0,
+          "diff": -7,
+          "pf": 115,
+          "pa": 122
         }
       ]
     },
@@ -805,22 +805,16 @@
       ]
     },
     "IND": {
-      "elo": 1415.165424009894,
+      "elo": 1406.6434160267202,
       "last10_win_pct": 0.6,
-      "last10_point_diff": 6.2,
-      "last10_points_scored": 117.0,
-      "last10_points_allowed": 110.8,
-      "season_win_pct": 0.4230769230769231,
-      "games_played": 26,
+      "last10_point_diff": 6.1,
+      "last10_points_scored": 116.4,
+      "last10_points_allowed": 110.3,
+      "season_win_pct": 0.4074074074074074,
+      "games_played": 27,
       "wins": 11,
-      "losses": 15,
+      "losses": 16,
       "recent_games": [
-        {
-          "win": 0,
-          "diff": -7,
-          "pf": 106,
-          "pa": 113
-        },
         {
           "win": 1,
           "diff": 5,
@@ -874,6 +868,12 @@
           "diff": 23,
           "pf": 129,
           "pa": 106
+        },
+        {
+          "win": 0,
+          "diff": -8,
+          "pf": 100,
+          "pa": 108
         }
       ]
     },
@@ -1608,22 +1608,16 @@
       ]
     },
     "PHI": {
-      "elo": 1560.7371145265083,
-      "last10_win_pct": 0.4,
-      "last10_point_diff": -7.8,
+      "elo": 1566.9597111437893,
+      "last10_win_pct": 0.5,
+      "last10_point_diff": -5.8,
       "last10_points_scored": 104.0,
-      "last10_points_allowed": 111.8,
-      "season_win_pct": 0.6666666666666666,
-      "games_played": 27,
-      "wins": 18,
+      "last10_points_allowed": 109.8,
+      "season_win_pct": 0.6785714285714286,
+      "games_played": 28,
+      "wins": 19,
       "losses": 9,
       "recent_games": [
-        {
-          "win": 0,
-          "diff": -17,
-          "pf": 111,
-          "pa": 128
-        },
         {
           "win": 1,
           "diff": 7,
@@ -1677,6 +1671,12 @@
           "diff": -32,
           "pf": 101,
           "pa": 133
+        },
+        {
+          "win": 1,
+          "diff": 3,
+          "pf": 111,
+          "pa": 108
         }
       ]
     },
@@ -1754,22 +1754,16 @@
       ]
     },
     "POR": {
-      "elo": 1531.895016670384,
+      "elo": 1540.4170246535577,
       "last10_win_pct": 0.5,
-      "last10_point_diff": -1.7,
-      "last10_points_scored": 110.2,
-      "last10_points_allowed": 111.9,
-      "season_win_pct": 0.5769230769230769,
-      "games_played": 26,
-      "wins": 15,
+      "last10_point_diff": -2.6,
+      "last10_points_scored": 108.2,
+      "last10_points_allowed": 110.8,
+      "season_win_pct": 0.5925925925925926,
+      "games_played": 27,
+      "wins": 16,
       "losses": 11,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 17,
-          "pf": 128,
-          "pa": 111
-        },
         {
           "win": 1,
           "diff": 5,
@@ -1823,6 +1817,12 @@
           "diff": -9,
           "pf": 111,
           "pa": 120
+        },
+        {
+          "win": 1,
+          "diff": 8,
+          "pf": 108,
+          "pa": 100
         }
       ]
     },
@@ -2233,6 +2233,9 @@
     "21718288",
     "21718289",
     "21718290",
+    "21718291",
+    "21718292",
+    "21718293",
     "24974479",
     "24974480",
     "24974481",
@@ -2265,5 +2268,5 @@
     "25175318",
     "25248214"
   ],
-  "last_updated_utc": "2026-12-17T22:42:30Z"
+  "last_updated_utc": "2026-12-18T10:50:46Z"
 }
