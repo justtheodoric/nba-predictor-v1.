@@ -1,23 +1,17 @@
 {
-  "as_of": "2026-12-18",
+  "as_of": "2026-12-19",
   "teams": {
     "ATL": {
-      "elo": 1577.059284947652,
+      "elo": 1584.005957646613,
       "last10_win_pct": 0.6,
-      "last10_point_diff": 1.3,
-      "last10_points_scored": 109.8,
-      "last10_points_allowed": 108.5,
-      "season_win_pct": 0.6153846153846154,
-      "games_played": 26,
-      "wins": 16,
+      "last10_point_diff": 1.1,
+      "last10_points_scored": 109.0,
+      "last10_points_allowed": 107.9,
+      "season_win_pct": 0.6296296296296297,
+      "games_played": 27,
+      "wins": 17,
       "losses": 10,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 10,
-          "pf": 107,
-          "pa": 97
-        },
         {
           "win": 1,
           "diff": 1,
@@ -71,6 +65,12 @@
           "diff": 7,
           "pf": 122,
           "pa": 115
+        },
+        {
+          "win": 1,
+          "diff": 8,
+          "pf": 99,
+          "pa": 91
         }
       ]
     },
@@ -221,22 +221,16 @@
       ]
     },
     "CHA": {
-      "elo": 1460.8918952900058,
+      "elo": 1451.309718723937,
       "last10_win_pct": 0.5,
-      "last10_point_diff": 3.7,
-      "last10_points_scored": 108.5,
-      "last10_points_allowed": 104.8,
-      "season_win_pct": 0.34615384615384615,
-      "games_played": 26,
+      "last10_point_diff": 2.8,
+      "last10_points_scored": 108.8,
+      "last10_points_allowed": 106.0,
+      "season_win_pct": 0.3333333333333333,
+      "games_played": 27,
       "wins": 9,
-      "losses": 17,
+      "losses": 18,
       "recent_games": [
-        {
-          "win": 0,
-          "diff": -2,
-          "pf": 105,
-          "pa": 107
-        },
         {
           "win": 0,
           "diff": -2,
@@ -290,26 +284,26 @@
           "diff": 12,
           "pf": 121,
           "pa": 109
+        },
+        {
+          "win": 0,
+          "diff": -11,
+          "pf": 108,
+          "pa": 119
         }
       ]
     },
     "CHI": {
-      "elo": 1452.3147305190735,
-      "last10_win_pct": 0.7,
-      "last10_point_diff": 1.7,
+      "elo": 1444.9593834466336,
+      "last10_win_pct": 0.6,
+      "last10_point_diff": -0.6,
       "last10_points_scored": 111.6,
-      "last10_points_allowed": 109.9,
-      "season_win_pct": 0.4444444444444444,
-      "games_played": 27,
+      "last10_points_allowed": 112.2,
+      "season_win_pct": 0.42857142857142855,
+      "games_played": 28,
       "wins": 12,
-      "losses": 15,
+      "losses": 16,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 2,
-          "pf": 107,
-          "pa": 105
-        },
         {
           "win": 1,
           "diff": 1,
@@ -363,6 +357,12 @@
           "diff": 4,
           "pf": 111,
           "pa": 107
+        },
+        {
+          "win": 0,
+          "diff": -21,
+          "pf": 107,
+          "pa": 128
         }
       ]
     },
@@ -440,22 +440,16 @@
       ]
     },
     "DAL": {
-      "elo": 1481.4362276849183,
+      "elo": 1488.7915747573581,
       "last10_win_pct": 0.6,
-      "last10_point_diff": 3.8,
-      "last10_points_scored": 114.8,
-      "last10_points_allowed": 111.0,
-      "season_win_pct": 0.5769230769230769,
-      "games_played": 26,
-      "wins": 15,
+      "last10_point_diff": 5.7,
+      "last10_points_scored": 116.0,
+      "last10_points_allowed": 110.3,
+      "season_win_pct": 0.5925925925925926,
+      "games_played": 27,
+      "wins": 16,
       "losses": 11,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 2,
-          "pf": 116,
-          "pa": 114
-        },
         {
           "win": 1,
           "diff": 19,
@@ -509,26 +503,26 @@
           "diff": -3,
           "pf": 108,
           "pa": 111
+        },
+        {
+          "win": 1,
+          "diff": 21,
+          "pf": 128,
+          "pa": 107
         }
       ]
     },
     "DEN": {
-      "elo": 1569.560463964273,
+      "elo": 1559.941231488505,
       "last10_win_pct": 0.4,
-      "last10_point_diff": -4.4,
-      "last10_points_scored": 113.2,
-      "last10_points_allowed": 117.6,
-      "season_win_pct": 0.56,
-      "games_played": 25,
+      "last10_point_diff": -3.3,
+      "last10_points_scored": 113.7,
+      "last10_points_allowed": 117.0,
+      "season_win_pct": 0.5384615384615384,
+      "games_played": 26,
       "wins": 14,
-      "losses": 11,
+      "losses": 12,
       "recent_games": [
-        {
-          "win": 0,
-          "diff": -19,
-          "pf": 101,
-          "pa": 120
-        },
         {
           "win": 1,
           "diff": 13,
@@ -582,6 +576,12 @@
           "diff": -7,
           "pf": 115,
           "pa": 122
+        },
+        {
+          "win": 0,
+          "diff": -8,
+          "pf": 106,
+          "pa": 114
         }
       ]
     },
@@ -951,22 +951,16 @@
       ]
     },
     "LAL": {
-      "elo": 1647.796081717421,
+      "elo": 1657.4153141931888,
       "last10_win_pct": 0.7,
-      "last10_point_diff": 5.0,
-      "last10_points_scored": 114.1,
-      "last10_points_allowed": 109.1,
-      "season_win_pct": 0.7777777777777778,
-      "games_played": 27,
-      "wins": 21,
+      "last10_point_diff": 4.3,
+      "last10_points_scored": 114.6,
+      "last10_points_allowed": 110.3,
+      "season_win_pct": 0.7857142857142857,
+      "games_played": 28,
+      "wins": 22,
       "losses": 6,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 15,
-          "pf": 109,
-          "pa": 94
-        },
         {
           "win": 0,
           "diff": -3,
@@ -1020,6 +1014,12 @@
           "diff": 15,
           "pf": 131,
           "pa": 116
+        },
+        {
+          "win": 1,
+          "diff": 8,
+          "pf": 114,
+          "pa": 106
         }
       ]
     },
@@ -1535,22 +1535,16 @@
       ]
     },
     "ORL": {
-      "elo": 1532.4815286775483,
+      "elo": 1525.5348559785873,
       "last10_win_pct": 0.7,
-      "last10_point_diff": 6.6,
-      "last10_points_scored": 109.7,
-      "last10_points_allowed": 103.1,
-      "season_win_pct": 0.5384615384615384,
-      "games_played": 26,
+      "last10_point_diff": 7.6,
+      "last10_points_scored": 110.2,
+      "last10_points_allowed": 102.6,
+      "season_win_pct": 0.5185185185185185,
+      "games_played": 27,
       "wins": 14,
-      "losses": 12,
+      "losses": 13,
       "recent_games": [
-        {
-          "win": 0,
-          "diff": -18,
-          "pf": 86,
-          "pa": 104
-        },
         {
           "win": 1,
           "diff": 25,
@@ -1604,6 +1598,12 @@
           "diff": 4,
           "pf": 101,
           "pa": 97
+        },
+        {
+          "win": 0,
+          "diff": -8,
+          "pf": 91,
+          "pa": 99
         }
       ]
     },
@@ -1754,22 +1754,16 @@
       ]
     },
     "POR": {
-      "elo": 1540.4170246535577,
+      "elo": 1549.9992012196265,
       "last10_win_pct": 0.5,
-      "last10_point_diff": -2.6,
-      "last10_points_scored": 108.2,
-      "last10_points_allowed": 110.8,
-      "season_win_pct": 0.5925925925925926,
-      "games_played": 27,
-      "wins": 16,
+      "last10_point_diff": -2.0,
+      "last10_points_scored": 108.5,
+      "last10_points_allowed": 110.5,
+      "season_win_pct": 0.6071428571428571,
+      "games_played": 28,
+      "wins": 17,
       "losses": 11,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 5,
-          "pf": 116,
-          "pa": 111
-        },
         {
           "win": 1,
           "diff": 22,
@@ -1823,6 +1817,12 @@
           "diff": 8,
           "pf": 108,
           "pa": 100
+        },
+        {
+          "win": 1,
+          "diff": 11,
+          "pf": 119,
+          "pa": 108
         }
       ]
     },
@@ -2248,6 +2248,10 @@
     "21718304",
     "21718305",
     "21718306",
+    "21718307",
+    "21718308",
+    "21718309",
+    "21718310",
     "24974479",
     "24974480",
     "24974481",
@@ -2280,5 +2284,5 @@
     "25175318",
     "25248214"
   ],
-  "last_updated_utc": "2026-12-19T22:39:08Z"
+  "last_updated_utc": "2026-12-20T10:40:20Z"
 }
