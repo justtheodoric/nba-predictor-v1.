@@ -1,5 +1,5 @@
 {
-  "as_of": "2026-12-31",
+  "as_of": "2027-01-01",
   "teams": {
     "ATL": {
       "elo": 1569.0263539252198,
@@ -1900,22 +1900,16 @@
       ]
     },
     "SAS": {
-      "elo": 1708.777737814024,
+      "elo": 1711.9732667463118,
       "last10_win_pct": 0.9,
-      "last10_point_diff": 12.4,
-      "last10_points_scored": 111.4,
-      "last10_points_allowed": 99.0,
-      "season_win_pct": 0.8108108108108109,
-      "games_played": 37,
-      "wins": 30,
+      "last10_point_diff": 13.9,
+      "last10_points_scored": 111.7,
+      "last10_points_allowed": 97.8,
+      "season_win_pct": 0.8157894736842105,
+      "games_played": 38,
+      "wins": 31,
       "losses": 7,
       "recent_games": [
-        {
-          "win": 1,
-          "diff": 4,
-          "pf": 117,
-          "pa": 113
-        },
         {
           "win": 1,
           "diff": 13,
@@ -1969,6 +1963,12 @@
           "diff": 22,
           "pf": 115,
           "pa": 93
+        },
+        {
+          "win": 1,
+          "diff": 19,
+          "pf": 120,
+          "pa": 101
         }
       ]
     },
@@ -2119,22 +2119,16 @@
       ]
     },
     "WAS": {
-      "elo": 1355.4249004929636,
+      "elo": 1352.2293715606759,
       "last10_win_pct": 0.3,
-      "last10_point_diff": -7.0,
-      "last10_points_scored": 106.5,
-      "last10_points_allowed": 113.5,
-      "season_win_pct": 0.35294117647058826,
-      "games_played": 34,
+      "last10_point_diff": -8.3,
+      "last10_points_scored": 107.6,
+      "last10_points_allowed": 115.9,
+      "season_win_pct": 0.34285714285714286,
+      "games_played": 35,
       "wins": 12,
-      "losses": 22,
+      "losses": 23,
       "recent_games": [
-        {
-          "win": 0,
-          "diff": -6,
-          "pf": 90,
-          "pa": 96
-        },
         {
           "win": 0,
           "diff": -31,
@@ -2188,6 +2182,12 @@
           "diff": -13,
           "pf": 100,
           "pa": 113
+        },
+        {
+          "win": 0,
+          "diff": -19,
+          "pf": 101,
+          "pa": 120
         }
       ]
     }
@@ -2340,6 +2340,7 @@
     "21718400",
     "21718401",
     "21718402",
+    "21718407",
     "24974479",
     "24974480",
     "24974481",
@@ -2372,5 +2373,5 @@
     "25175318",
     "25248214"
   ],
-  "last_updated_utc": "2027-01-01T18:11:09Z"
+  "last_updated_utc": "2027-01-02T02:40:55Z"
 }
